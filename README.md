@@ -1,18 +1,27 @@
-# NexaBank Enterprise Network Project
+# NexaBank | Enterprise Network Engineering
 
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
-![Phase](https://img.shields.io/badge/Current%20Phase-4%20Branch%20Connectivity-blue)
-![Labs](https://img.shields.io/badge/Labs%20Complete-17%2F33-green)
+**A multi-site banking infrastructure simulation by Asfi Ahmed**
 
----
+![Status](https://img.shields.io/badge/Development-Active-0e7490?style=flat-square) ![Platform](https://img.shields.io/badge/Platform-Cisco%20Packet%20Tracer-155e75?style=flat-square) ![Evidence](https://img.shields.io/badge/Evidence-Reconciliation%20in%20progress-d97706?style=flat-square)
 
-## Overview
+![NexaBank network topology](Phase-1-Design/NexaBank_Topology_v1.png)
 
-A complete enterprise network implementation for **NexaBank PLC**, a mid-sized commercial bank in Dhaka, Bangladesh. Built from scratch to mirror real-world bank and telecom infrastructure — covering network design, switching, routing, security, WAN connectivity, compliance and disaster recovery.
+## Executive overview
 
-This is not a tutorial copy-paste project. Every design decision is justified with real engineering reasoning, aligned with Bangladesh Bank ICT Security Guidelines, ISO 27001 and NIST CSF. Where Packet Tracer hit platform limitations, each lab documents the full production configuration for real Cisco hardware alongside a working alternative implementation — demonstrating engineering judgement, not just lab completion.
+NexaBank is a fictional commercial banking environment designed to explore enterprise network architecture, routing, switching, security, WAN connectivity and operational resilience. The project uses Cisco Packet Tracer; it is not a deployed banking network or a claim of regulatory certification.
 
----
+**Start here:** [Design and topology](Phase-1-Design) · [Head office implementation](Phase-2-Head-Office) · [Security implementation](Phase-3-Security) · [Evidence register](EVIDENCE.md)
+
+## Progress at a glance
+
+| Metric | Status |
+|---|---|
+| Planned laboratories | 33 |
+| Historically reported complete | 17 |
+| Laboratories with identifiable artifacts | 01–15 |
+| Evidence gaps | Labs 16–17 |
+| Independent competency validation | Pending |
+| Next planned phase | Branch connectivity, subject to reconciliation |
 
 ## Organisation
 
@@ -64,26 +73,26 @@ This is not a tutorial copy-paste project. Every design decision is justified wi
 
 | Phase | Description | Labs | Status |
 |-------|-------------|------|--------|
-| Phase 1 | Network Design & Documentation | 01-03 | ✅ Complete |
-| Phase 2 | Head Office Core Network | 04-10 | ✅ Complete |
-| Phase 3 | Security Implementation | 11-17 | ✅ Complete |
-| Phase 4 | Branch Connectivity | 18-22 | 🔄 In Progress |
+| Phase 1 | Network Design & Documentation | 01-03 | Historically reported complete |
+| Phase 2 | Head Office Core Network | 04-10 | Historically reported complete |
+| Phase 3 | Security Implementation | 11-17 | Historically reported complete |
+| Phase 4 | Branch Connectivity | 18-22 | Planned / awaiting reconciliation |
 | Phase 5 | Advanced Services | 23-27 | ⏳ Pending |
 | Phase 6 | Compliance & Documentation | 28-30 | ⏳ Pending |
 | Phase 7 | Final Integration | 31-33 | ⏳ Pending |
 
 ---
 
-## Completed Labs
+## Historical laboratory register
 
-### ✅ Phase 1 — Foundation & Design
+### Phase 1 — Foundation & Design
 | Lab | Title | Key Deliverable |
 |-----|-------|----------------|
 | 01 | Network Design & Documentation | Full topology diagram (draw.io) |
 | 02 | IP Addressing & Subnetting | Complete IP plan (Google Sheets) |
 | 03 | Device Selection & Rack Design | HO rack diagram with justification |
 
-### ✅ Phase 2 — Head Office Core Network
+### Phase 2 — Head Office Core Network
 | Lab | Title | Key Deliverable |
 |-----|-------|----------------|
 | 04 | Core Switch Configuration | CS1 — VLANs, SVIs, inter-VLAN routing |
@@ -94,7 +103,7 @@ This is not a tutorial copy-paste project. Every design decision is justified wi
 | 09 | NAT & Internet Access | PAT — 500 devices, single public IP |
 | 10 | OSPF Multi-Area | Dynamic routing, self-healing network |
 
-### ✅ Phase 3 — Security Implementation
+### Phase 3 — Security Implementation
 | Lab | Title | Key Deliverable |
 |-----|-------|----------------|
 | 11 | Advanced ACLs | Port/protocol-based filtering, department isolation |
@@ -115,7 +124,7 @@ Several Phase 3 labs (13, 14, 15, 17) encountered genuine Cisco Packet Tracer pl
 2. **What was successfully demonstrated** in the PT simulation environment
 3. **A working alternative implementation** covering an adjacent, equally relevant technology
 
-This mirrors real-world engineering: working around tooling constraints while still delivering the required security outcome.
+Production behavior and simulator alternatives require separate verification; a simulator workaround does not establish equivalent security outcomes.
 
 ---
 
@@ -129,7 +138,9 @@ This mirrors real-world engineering: working around tooling constraints while st
 
 ---
 
-## Compliance Alignment
+## Preliminary compliance mapping
+
+The historical references below require edition-specific validation. They are design considerations, not an audit opinion or certification.
 
 | Standard | Application |
 |----------|------------|
@@ -141,36 +152,15 @@ This mirrors real-world engineering: working around tooling constraints while st
 
 ## Repository Structure
 
-```
-NexaBank-Enterprise-Network/
-├── README.md
-├── Phase-1-Design/
-│   ├── nexabank_topology_v1.png
-│   ├── nexabank_HO_rack_design_v1.png
-│   └── NexaBank_IP_Addressing_Plan.xlsx
-├── Phase-2-Head-Office/
-│   ├── NexaBank_HO_Lab04_CoreSwitch.pkt
-│   ├── NexaBank_HO_Lab05_AccessSwitches.pkt
-│   ├── NexaBank_HO_Lab06_SpanningTree.pkt
-│   ├── NexaBank_HO_Lab07_EtherChannel.pkt
-│   ├── NexaBank_HO_Lab08_Router.pkt
-│   ├── NexaBank_HO_Lab09_NAT.pkt
-│   └── NexaBank_HO_Lab10_OSPF.pkt
-├── Phase-3-Security/
-│   ├── NexaBank_HO_Lab11_ACL.pkt
-│   ├── NexaBank_HO_Lab12_DMZ.pkt
-│   ├── NexaBank_HO_Lab13_DHCP.pkt
-│   ├── NexaBank_HO_Lab14_DAI.pkt
-│   ├── NexaBank_HO_Lab15_802.1X.pkt
-│   ├── NexaBank_HO_Lab15_TACACS.pkt
-│   ├── NexaBank_HO_Lab16_SSH_Hardening.pkt
-│   ├── NexaBank_HO_Lab17_ZBF.pkt
-│   └── *_Notes.docx (full documentation + production configs + pop quizzes)
-├── Phase-4-Branch-Connectivity/
-├── Phase-5-Advanced-Services/
-├── Phase-6-Compliance/
-└── Phase-7-Final-Integration/
-```
+| Directory | Contents |
+|---|---|
+| [Phase 1](Phase-1-Design) | Topology, rack design, IP plan and lab notes |
+| [Phase 2](Phase-2-Head-Office) | Packet Tracer files and notes for Labs 04–10 |
+| [Phase 3](Phase-3-Security) | Packet Tracer files and notes for Labs 11–15; Labs 16–17 artifacts not located |
+| [Phase 4](Phase-4-Branch-Connectivity) | Placeholder |
+| [Phase 5](Phase-5-Advanced-Services) | Placeholder |
+| [Phase 6](Phase-6-Compliance) | Placeholder |
+| [Phase 7](Phase-7-Final-Integration) | Placeholder |
 
 ---
 
